@@ -1,10 +1,11 @@
 ﻿import { motion, useReducedMotion } from 'motion/react'
 import { HandTap } from '@phosphor-icons/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { MusicPlayer } from '../../../shared/ui/music-player'
 import type { TheWeddingRollMedia, TheWeddingRollRecapContent } from './content'
 import { isSafeExternalAlbumUrl } from './album-url'
+import { getYouTubeEmbedUrl } from './youtube-embed'
 import { theWeddingRollRecapFixture } from './fixture'
 import './the-wedding-roll.css'
 
@@ -150,19 +151,26 @@ export function TheWeddingRollRecap({
     'photoDelivery',
     'peopleBehindTheDay',
     'soundtrack',
+    'video',
     'guestbook',
     'memoryCapsule',
     'thankYou',
   ]
-  const orderedKeys = [...(sectionConfig?.order ?? defaultSectionOrder)]
-  for (const key of defaultSectionOrder) if (!orderedKeys.includes(key)) orderedKeys.push(key)
+  const orderedKeys = (sectionConfig?.order ?? defaultSectionOrder).filter(
+    (key) => key !== 'thankYou',
+  )
+  for (const key of defaultSectionOrder) {
+    if (key !== 'thankYou' && !orderedKeys.includes(key)) orderedKeys.push(key)
+  }
+  orderedKeys.push('thankYou')
   const sectionPosition = (key: string) => orderedKeys.indexOf(key)
   const sectionIsEnabled = (key: string, fallback: boolean) =>
-    sectionConfig ? sectionConfig.enabled.includes(key) : fallback
+    key === 'thankYou' || (sectionConfig ? sectionConfig.enabled.includes(key) : fallback)
   const optionalSectionEnabled = (key: keyof TheWeddingRollRecapContent['optional']) =>
     sectionIsEnabled(key, content.optional[key].enabled)
   const featuredPhotos = getFeaturedPhotos(content, albumItems)
   const externalAlbumHref = getExternalAlbumHref(content)
+  const youtubeEmbedUrl = getYouTubeEmbedUrl(content.optional.video.youtubeUrl)
   const albumHref = externalAlbumHref ?? '#album'
   const isExternalAlbum = Boolean(externalAlbumHref)
   const displayedWishes = wishes ?? content.optional.guestbook.wishes.map((wish) => ({
@@ -177,8 +185,10 @@ export function TheWeddingRollRecap({
       : 'Ảnh cưới sẽ được cập nhật tại đây.'
   const reduceMotion = useReducedMotion()
   const [pageHidden, setPageHidden] = useState(false)
-  const [activeMomentIndex, setActiveMomentIndex] = useState(0)
-  const momentSwipeStartX = useRef<number | null>(null)
+  const [activeMomentPhysicalIndex, setActiveMomentPhysicalIndex] = useState(0)
+  const momentCarouselRef = useRef<HTMLDivElement>(null)
+  const momentPhysicalIndexRef = useRef(0)
+  const momentRecenterTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [lightbox, setLightbox] = useState<LightboxState | null>(null)
   const lightboxCloseRef = useRef<HTMLButtonElement>(null)
   const [lightboxTrigger, setLightboxTrigger] = useState<HTMLButtonElement | null>(null)
@@ -215,13 +225,86 @@ export function TheWeddingRollRecap({
     })
   }
   const momentCount = content.moments.length
-  const currentMomentIndex = momentCount ? activeMomentIndex % momentCount : 0
-  const showPreviousMoment = () => {
-    if (momentCount > 1) setActiveMomentIndex((current) => (current - 1 + momentCount) % momentCount)
+  const momentCopies = momentCount > 1 ? 5 : 1
+  const momentSlideCount = momentCount * momentCopies
+  const currentMomentIndex = momentCount ? activeMomentPhysicalIndex % momentCount : 0
+  const momentSlides = Array.from({ length: momentCopies }, (_, copyIndex) =>
+    content.moments.map((moment, index) => ({
+      moment,
+      logicalIndex: index,
+      physicalIndex: copyIndex * momentCount + index,
+    })),
+  ).flat()
+  const centerMomentAt = (physicalIndex: number, behavior: ScrollBehavior) => {
+    const carousel = momentCarouselRef.current
+    const slide = carousel?.children[physicalIndex] as HTMLElement | undefined
+    if (!carousel || !slide) return
+    const slideOffset = slide.offsetLeft - carousel.offsetLeft
+    const left =
+      slideOffset - (carousel.clientWidth - slide.offsetWidth) / 2
+    momentPhysicalIndexRef.current = physicalIndex
+    setActiveMomentPhysicalIndex(physicalIndex)
+    carousel.scrollTo({ left, behavior })
   }
-  const showNextMoment = () => {
-    if (momentCount > 1) setActiveMomentIndex((current) => (current + 1) % momentCount)
+  const closestMomentIndex = (carousel: HTMLDivElement) => {
+    const center = carousel.scrollLeft + carousel.clientWidth / 2
+    let closestIndex = 0
+    let closestDistance = Number.POSITIVE_INFINITY
+    Array.from(carousel.children).forEach((child, index) => {
+      const slide = child as HTMLElement
+      const slideCenter = slide.offsetLeft - carousel.offsetLeft + slide.offsetWidth / 2
+      const distance = Math.abs(slideCenter - center)
+      if (distance < closestDistance) {
+        closestDistance = distance
+        closestIndex = index
+      }
+    })
+    return closestIndex
   }
+  const handleMomentScroll = (carousel: HTMLDivElement) => {
+    if (momentCount < 2) return
+    const physicalIndex = closestMomentIndex(carousel)
+    momentPhysicalIndexRef.current = physicalIndex
+    setActiveMomentPhysicalIndex(physicalIndex)
+    if (momentRecenterTimerRef.current) clearTimeout(momentRecenterTimerRef.current)
+    momentRecenterTimerRef.current = setTimeout(() => {
+      const settledIndex = closestMomentIndex(carousel)
+      const firstCentralCopy = momentCount * 2
+      const afterCentralCopy = momentCount * 3
+      if (settledIndex < firstCentralCopy || settledIndex >= afterCentralCopy) {
+        centerMomentAt(firstCentralCopy + (settledIndex % momentCount), 'auto')
+      }
+    }, 140)
+  }
+  const moveMoment = (direction: -1 | 1) => {
+    if (momentCount < 2) return
+    const targetIndex = Math.max(
+      0,
+      Math.min(momentSlideCount - 1, momentPhysicalIndexRef.current + direction),
+    )
+    centerMomentAt(targetIndex, reduceMotion ? 'auto' : 'smooth')
+  }
+  const showPreviousMoment = () => moveMoment(-1)
+  const showNextMoment = () => moveMoment(1)
+
+  useLayoutEffect(() => {
+    const carousel = momentCarouselRef.current
+    if (!carousel || !momentCount) return
+    const initialIndex = momentCount > 1 ? momentCount * 2 : 0
+    const slide = carousel.children[initialIndex] as HTMLElement | undefined
+    if (!slide) return
+    const slideOffset = slide.offsetLeft - carousel.offsetLeft
+    carousel.scrollLeft = slideOffset - (carousel.clientWidth - slide.offsetWidth) / 2
+    momentPhysicalIndexRef.current = initialIndex
+    setActiveMomentPhysicalIndex(initialIndex)
+  }, [momentCount])
+
+  useEffect(
+    () => () => {
+      if (momentRecenterTimerRef.current) clearTimeout(momentRecenterTimerRef.current)
+    },
+    [],
+  )
 
   useEffect(() => {
     const updateVisibility = () => setPageHidden(document.hidden)
@@ -505,80 +588,64 @@ export function TheWeddingRollRecap({
             <p>{content.momentsIntro.description}</p>
           </div>
           <div
+            ref={momentCarouselRef}
             className="moment-carousel"
             role="region"
             aria-label="Khoảnh khắc đáng nhớ"
-            onPointerDown={(event) => {
-              momentSwipeStartX.current = event.clientX
-            }}
-            onPointerUp={(event) => {
-              const startX = momentSwipeStartX.current
-              momentSwipeStartX.current = null
-              if (startX === null || Math.abs(event.clientX - startX) < 45) return
-              if (event.clientX < startX) showNextMoment()
-              else showPreviousMoment()
-            }}
-            onPointerCancel={() => {
-              momentSwipeStartX.current = null
+            aria-roledescription="carousel"
+            tabIndex={0}
+            onScroll={(event) => handleMomentScroll(event.currentTarget)}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowLeft') {
+                event.preventDefault()
+                showPreviousMoment()
+              } else if (event.key === 'ArrowRight') {
+                event.preventDefault()
+                showNextMoment()
+              }
             }}
           >
-            {content.moments.map((moment, index) => (
-              <motion.div
-                className={`moment-card-reveal${index === currentMomentIndex ? ' is-active' : ''}`}
-                key={moment.id}
-                {...revealItem(reduceMotion, index * 0.07)}
-                aria-label={`${index + 1} / ${momentCount}: ${moment.title}`}
-                aria-hidden={index !== currentMomentIndex}
-                style={(() => {
-                  const offset = ((index - currentMomentIndex + momentCount + momentCount / 2) % momentCount) - momentCount / 2
-                  const distance = Math.abs(offset)
-                  return {
-                    '--moment-transform': `translateX(${offset * 76}%) translateZ(${-distance * 110}px) rotateY(${offset * -22}deg) scale(${1 - distance * 0.08})`,
-                    '--moment-opacity': distance > 1 ? 0 : distance === 0 ? 1 : 0.48,
-                    '--moment-pointer-events': distance > 1 ? 'none' : 'auto',
-                  } as CSSProperties &
-                    Record<
-                      '--moment-transform' | '--moment-opacity' | '--moment-pointer-events',
-                      string | number
-                    >
-                })()}
+            {momentSlides.map(({ moment, logicalIndex, physicalIndex }) => (
+              <div
+                className={`moment-card-shell${physicalIndex === activeMomentPhysicalIndex ? ' is-active' : ''}${Math.abs(physicalIndex - activeMomentPhysicalIndex) === 1 ? ' is-adjacent' : ''}`}
+                key={`${physicalIndex}-${moment.id}`}
+                aria-label={`${logicalIndex + 1} / ${momentCount}: ${moment.title}`}
+                aria-roledescription="slide"
+                aria-hidden={physicalIndex !== activeMomentPhysicalIndex}
               >
-                <div className="moment-card-shell">
-                  <article className="moment-card">
-                    <div className="moment-photo">
-                      <img src={moment.cover.src} alt={moment.cover.alt} loading="lazy" />
-                    </div>
-                    <div className="moment-meta">
-                      <h3>{moment.title}</h3>
-                      <span>{moment.momentLabel}</span>
-                    </div>
-                    <p>{moment.description}</p>
-                    {moment.gallery?.filter((photo) => photo?.src).length ? (
-                      <button
-                        type="button"
-                        className="chapter-gallery-open"
-                        aria-label={`Mở album ${moment.title}, ${moment.gallery.filter((photo) => photo?.src).length} ảnh`}
-                        onClick={(event) => {
-                          setLightboxTrigger(event.currentTarget)
-                          setLightbox({
-                            kind: 'people',
-                            index: 0,
-                            title: moment.title,
-                            eyebrow: moment.momentLabel,
-                            photos: moment.gallery?.filter((photo) => photo?.src).slice(0, 24),
-                          })
-                        }}
-                      >
-                        <span>Xem album khoảnh khắc</span>
-                        <span className="chapter-gallery-open-count">
-                          {moment.gallery.filter((photo) => photo?.src).length} ảnh
-                        </span>
-                        <span aria-hidden="true">↗</span>
-                      </button>
-                    ) : null}
-                  </article>
-                </div>
-              </motion.div>
+                <article className={physicalIndex >= momentCount * 2 && physicalIndex < momentCount * 3 ? 'moment-card' : 'moment-card-copy'}>
+                  <div className="moment-photo">
+                    <img src={moment.cover.src} alt={moment.cover.alt} loading="lazy" />
+                  </div>
+                  <div className="moment-meta">
+                    <h3>{moment.title}</h3>
+                  </div>
+                  <p>{moment.description}</p>
+                  {moment.gallery?.filter((photo) => photo?.src).length ? (
+                    <button
+                      type="button"
+                      className="chapter-gallery-open"
+                      aria-label={`Mở album ${moment.title}, ${moment.gallery.filter((photo) => photo?.src).length} ảnh`}
+                      onClick={(event) => {
+                        setLightboxTrigger(event.currentTarget)
+                        setLightbox({
+                          kind: 'people',
+                          index: 0,
+                          title: moment.title,
+                          eyebrow: 'Khoảnh khắc',
+                          photos: moment.gallery?.filter((photo) => photo?.src).slice(0, 24),
+                        })
+                      }}
+                    >
+                      <span>Xem album khoảnh khắc</span>
+                      <span className="chapter-gallery-open-count">
+                        {moment.gallery.filter((photo) => photo?.src).length} ảnh
+                      </span>
+                      <span aria-hidden="true">↗</span>
+                    </button>
+                  ) : null}
+                </article>
+              </div>
             ))}
           </div>
           {momentCount > 1 && (
@@ -783,6 +850,28 @@ export function TheWeddingRollRecap({
                 <span>{content.optional.soundtrack.trackName || 'Chọn một giai điệu để phát'}</span>
               </div>
             </div>
+          </RevealSection>
+        ) : null}
+
+        {optionalSectionEnabled('video') && youtubeEmbedUrl ? (
+          <RevealSection
+            className="wrap recap-video"
+            sectionKey="video"
+            sectionOrder={sectionPosition('video')}
+          >
+            <div className="recap-video-heading">
+              <motion.h2 {...revealItem(reduceMotion)}>{content.optional.video.title}</motion.h2>
+            </div>
+            <motion.div className="recap-video-frame" {...revealItem(reduceMotion, 0.08)}>
+              <iframe
+                src={youtubeEmbedUrl}
+                title={content.optional.video.title || 'Video trong ngày vui'}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </motion.div>
           </RevealSection>
         ) : null}
 

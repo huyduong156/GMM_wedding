@@ -28,6 +28,8 @@
   RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|Zalo|TelegramBot|Discordbot|Slackbot|Googlebot|bingbot|Pinterest) [NC]
   RewriteRule ^([^/]+)/website/?$ /share-meta.php?surface=website&slug=$1 [L,QSA]
   RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|Zalo|TelegramBot|Discordbot|Slackbot|Googlebot|bingbot|Pinterest) [NC]
+  RewriteRule ^([^/]+)/recaps/?$ /share-meta.php?surface=recap&slug=$1 [L,QSA]
+  RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|Zalo|TelegramBot|Discordbot|Slackbot|Googlebot|bingbot|Pinterest) [NC]
   RewriteRule ^(?:public/)?recaps/([^/]+)/?$ /share-meta.php?surface=recap&slug=$1 [L,QSA]
 
   # Static routes use the shared route metadata map. They do not need a
