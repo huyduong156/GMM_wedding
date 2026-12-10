@@ -132,8 +132,8 @@ function reviewStatus(version: { releasedAt: Date | null; deprecatedAt: Date | n
 }
 
 const SUPPORTED_CONTRACT = {
-  templateConfigVersion: 1,
-  contentSchemaVersion: 1,
+  templateConfigVersion: [1, 2],
+  contentSchemaVersion: [1, 2],
   rendererApiVersion: 1,
 } as const
 const SUPPORTED_THUMBNAIL_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp']
@@ -145,9 +145,9 @@ export function templateCompatibility(version: {
   config: unknown
 }) {
   const issues: string[] = []
-  if (version.templateConfigVersion !== SUPPORTED_CONTRACT.templateConfigVersion)
+  if (!SUPPORTED_CONTRACT.templateConfigVersion.includes(version.templateConfigVersion as 1 | 2))
     issues.push(`Template config v${version.templateConfigVersion} chưa được hỗ trợ`)
-  if (version.contentSchemaVersion !== SUPPORTED_CONTRACT.contentSchemaVersion)
+  if (!SUPPORTED_CONTRACT.contentSchemaVersion.includes(version.contentSchemaVersion as 1 | 2))
     issues.push(`Content schema v${version.contentSchemaVersion} chưa được hỗ trợ`)
   if (version.rendererApiVersion !== SUPPORTED_CONTRACT.rendererApiVersion)
     issues.push(`Renderer API v${version.rendererApiVersion} chưa được hỗ trợ`)
