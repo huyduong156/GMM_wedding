@@ -25,6 +25,7 @@ Release bundle của mỗi template phải có `sourceStatus` là `REVIEW`, `REA
 
 - Chỉ `READY` mới được gọi release.
 - Config contract phải tương thích runtime.
+- Backend sync/runtime hỗ trợ `templateConfigVersion` 1 và 2, `contentSchemaVersion` 1 và 2; `rendererApiVersion` hiện hỗ trợ v1. Nâng version config/schema yêu cầu tương thích shape với validator, editor và renderer đang phát hành.
 - Một row `TemplateVersion` đại diện một UI major. Sync cùng `templateKey + major` cập nhật patch/minor vào chính row hiện có và giữ nguyên ID; major mới mới tạo row mới.
 - Patch/minor đã release được cập nhật tại chỗ để mọi wedding đang dùng UI major đó nhận bugfix tương thích. Sync ghi audit `template.version_updated` với version trước/sau.
 - Patch/minor của row đang release chỉ được áp dụng khi source là `READY` và contract vẫn tương thích runtime; `REVIEW` không được đè renderer đang phục vụ user.
