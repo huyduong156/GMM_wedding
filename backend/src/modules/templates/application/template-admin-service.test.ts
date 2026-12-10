@@ -19,9 +19,20 @@ describe('templateCompatibility', () => {
     ).toMatchObject({ compatible: true, issues: [] })
   })
 
+  it('accepts config and content schema v2 with renderer API v1', () => {
+    expect(
+      templateCompatibility({
+        templateConfigVersion: 2,
+        contentSchemaVersion: 2,
+        rendererApiVersion: 1,
+        config: { sections: ['hero', 'video'] },
+      }),
+    ).toMatchObject({ compatible: true, issues: [] })
+  })
+
   it('reports every incompatible contract before release', () => {
     const result = templateCompatibility({
-      templateConfigVersion: 2,
+      templateConfigVersion: 3,
       contentSchemaVersion: 3,
       rendererApiVersion: 4,
       config: [],
