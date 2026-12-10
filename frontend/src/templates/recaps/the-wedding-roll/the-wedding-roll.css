@@ -26,6 +26,13 @@
   font-weight: 400 700;
   font-display: swap;
 }
+@font-face {
+  font-family: 'The Wedding Roll Label';
+  src: url('/assets/fonts/montserrat/Montserrat-Variable.ttf') format('truetype-variations');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 .the-wedding-roll {
   --paper: #f1e9dc;
   --ink: #28251f;
@@ -34,7 +41,7 @@
   --line: rgba(54, 46, 36, 0.18);
   --serif: 'The Wedding Roll Serif', Georgia, serif;
   --sans: 'The Wedding Roll Sans', sans-serif;
-  --mono: 'Courier New', monospace;
+  --mono: 'The Wedding Roll Label', sans-serif;
   --page: 1200px;
   position: relative;
   isolation: isolate;
@@ -144,7 +151,7 @@
   margin: auto;
 }
 :where(.the-wedding-roll) .mono {
-  font: 10px var(--mono);
+  font: 500 10px var(--mono);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
@@ -157,7 +164,7 @@
   border-bottom: 1px solid var(--line);
 }
 :where(.the-wedding-roll) .brand {
-  font: 11px var(--mono);
+  font: 500 11px var(--mono);
   letter-spacing: 0.12em;
 }
 :where(.the-wedding-roll) .brand b {
@@ -165,7 +172,7 @@
   font-weight: 500;
 }
 :where(.the-wedding-roll) .top-cta {
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border-bottom: 1px solid var(--rust);
@@ -220,7 +227,7 @@
   background: var(--ink);
   color: #f8f1e7;
   padding: 15px 18px;
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   transition: 0.25s;
@@ -244,7 +251,7 @@
   transform: translateY(-1px) scale(0.985);
 }
 :where(.the-wedding-roll) .underlink {
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border-bottom: 1px solid var(--line);
@@ -272,7 +279,7 @@
   bottom: 19px;
   color: white;
   text-shadow: 0 1px 8px #333;
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
   letter-spacing: 0.12em;
 }
 :where(.the-wedding-roll) .frame-id {
@@ -281,7 +288,7 @@
   top: auto;
   bottom: 18px;
   writing-mode: vertical-rl;
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   letter-spacing: 0.12em;
   color: var(--muted);
 }
@@ -303,7 +310,7 @@
   padding: 10px;
   background: rgba(241, 233, 220, 0.96);
   color: var(--rust);
-  font: 8px/1.2 var(--mono);
+  font: 500 8px/1.2 var(--mono);
   letter-spacing: 0.09em;
   text-align: center;
   transform: rotate(9deg);
@@ -317,7 +324,7 @@
   color: var(--rust);
 }
 :where(.the-wedding-roll) .stamp-label {
-  font: 7px/1.2 var(--mono);
+  font: 500 7px/1.2 var(--mono);
   letter-spacing: 0.08em;
   white-space: nowrap;
 }
@@ -357,7 +364,7 @@
   display: flex;
   align-items: center;
   border-block: 1px solid var(--line);
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
   letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--rust);
@@ -444,7 +451,7 @@
   bottom: 25px;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   letter-spacing: 0.14em;
   color: var(--muted);
 }
@@ -502,7 +509,7 @@
 :where(.the-wedding-roll) .chapter-num {
   display: block;
   white-space: pre-line;
-  font: 13px var(--mono);
+  font: 500 13px var(--mono);
   color: var(--rust);
 }
 :where(.the-wedding-roll) .chapter-copy {
@@ -541,7 +548,7 @@
   border: 0;
   background: rgba(40, 37, 31, 0.86);
   color: #fffaf1;
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   letter-spacing: 0.04em;
   cursor: pointer;
 }
@@ -601,11 +608,13 @@
 }
 :where(.the-wedding-roll) .chapter-lightbox {
   width: min(980px, 100%);
+  min-width: 0;
   max-height: calc(100dvh - 48px);
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 20px;
+  overflow: hidden;
   background: var(--paper);
   color: var(--ink);
   box-shadow: 0 24px 80px #0008;
@@ -624,7 +633,7 @@
 }
 :where(.the-wedding-roll) .chapter-lightbox-eyebrow {
   color: var(--rust);
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
   letter-spacing: 0.1em;
 }
 :where(.the-wedding-roll) .chapter-lightbox-header h2 {
@@ -656,15 +665,22 @@
   cursor: pointer;
 }
 :where(.the-wedding-roll) .chapter-lightbox-viewer {
+  width: 100%;
+  flex: 1 1 auto;
   min-height: 0;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  overflow: hidden;
 }
 :where(.the-wedding-roll) .chapter-lightbox-image {
+  flex: 0 1 auto;
+  min-width: 0;
   width: auto;
   max-width: calc(100% - 116px);
+  max-height: 100%;
   height: min(62dvh, 680px);
   object-fit: contain;
   border-radius: 2px;
@@ -676,7 +692,7 @@
 :where(.the-wedding-roll) .chapter-lightbox-footer > span {
   flex: 0 0 auto;
   color: var(--muted);
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
 }
 :where(.the-wedding-roll) .chapter-lightbox-thumbnails {
   min-width: 0;
@@ -710,43 +726,48 @@
   padding: 95px 0 130px;
 }
 :where(.the-wedding-roll) .moment-carousel {
-  position: relative;
-  min-height: 535px;
-  perspective: 1100px;
-  transform-style: preserve-3d;
-  touch-action: pan-y;
-}
-:where(.the-wedding-roll) .moment-card-reveal {
-  position: absolute;
-  inset: 0;
   display: flex;
-  justify-content: center;
-  z-index: 1;
-  pointer-events: none;
-  transform-style: preserve-3d;
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 535px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 16px max(24px, calc((100% - 360px) / 2)) 24px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(24px, calc((100% - 360px) / 2));
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
-:where(.the-wedding-roll) .moment-card-reveal.is-active {
-  z-index: 99;
+:where(.the-wedding-roll) .moment-carousel::-webkit-scrollbar {
+  display: none;
 }
 :where(.the-wedding-roll) .moment-card-shell {
-  width: min(360px, 62%);
+  flex: 0 0 360px;
+  width: 360px;
   height: fit-content;
-  opacity: var(--moment-opacity);
-  pointer-events: var(--moment-pointer-events);
-  transition: opacity 220ms ease;
-  transform-style: preserve-3d;
+  opacity: 0.58;
+  transform: scale(0.94);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-:where(.the-wedding-roll) .moment-card {
+:where(.the-wedding-roll) .moment-card-shell.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+:where(.the-wedding-roll) .moment-card,
+:where(.the-wedding-roll) .moment-card-copy {
   width: 100%;
+  height: fit-content;
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 5px;
   background: #eee8dd;
   box-shadow: 0 18px 40px rgba(40, 37, 31, 0.16);
-  transform: var(--moment-transform);
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 :where(.the-wedding-roll) .moment-photo {
   position: relative;
@@ -758,7 +779,8 @@
 :where(.the-wedding-roll) .moment-photo img {
   transition: transform 0.7s;
 }
-:where(.the-wedding-roll) .moment-card:hover img {
+:where(.the-wedding-roll) .moment-card:hover img,
+:where(.the-wedding-roll) .moment-card-copy:hover img {
   transform: scale(1.04);
 }
 :where(.the-wedding-roll) .moment-meta {
@@ -778,10 +800,11 @@
 :where(.the-wedding-roll) .moment-meta span {
   flex: 0 0 auto;
   padding: 3px 2px;
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   color: var(--rust);
 }
-:where(.the-wedding-roll) .moment-card > p {
+:where(.the-wedding-roll) .moment-card > p,
+:where(.the-wedding-roll) .moment-card-copy > p {
   margin: 7px 2px 2px;
   padding: 1px 2px 4px;
   font-size: 9px;
@@ -800,7 +823,7 @@
   border-radius: 3px;
   color: var(--paper);
   background: var(--ink);
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
   letter-spacing: 0.07em;
   text-align: left;
   text-transform: uppercase;
@@ -838,7 +861,7 @@
   gap: 18px;
   margin: 8px 0 16px;
   color: var(--muted);
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
 }
 :where(.the-wedding-roll) .moment-carousel-controls button {
   display: grid;
@@ -889,7 +912,7 @@
   position: absolute;
   right: 18px;
   top: 13px;
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   letter-spacing: 0.18em;
   color: #ffffff60;
 }
@@ -966,7 +989,7 @@
   min-width: 0;
 }
 :where(.the-wedding-roll) .delivery-action-copy small {
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   letter-spacing: 0.12em;
   opacity: 0.78;
 }
@@ -995,7 +1018,7 @@
 :where(.the-wedding-roll) .chapter-lightbox-download {
   flex: 0 0 auto;
   color: var(--rust);
-  font: 9px var(--mono);
+  font: 500 9px var(--mono);
   letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
@@ -1073,7 +1096,7 @@
 }
 :where(.the-wedding-roll) .people-photo-empty small {
   color: var(--muted);
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -1084,7 +1107,7 @@
   padding: 7px 9px;
   background: #292922d9;
   color: #fffaf1;
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   letter-spacing: 0.08em;
 }
 :where(.the-wedding-roll) .people-card-copy {
@@ -1115,7 +1138,7 @@
   border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -1147,7 +1170,7 @@
   min-width: 48px;
   color: var(--muted);
   text-align: center;
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
 }
 :where(.the-wedding-roll) .soundtrack-feature {
   padding: 0 0 80px;
@@ -1188,7 +1211,7 @@
   padding-top: 9px;
   border-top: 1px solid rgb(164 129 98 / 0.3);
   color: var(--muted);
-  font: 8px/1.4 var(--mono);
+  font: 500 8px/1.4 var(--mono);
   letter-spacing: 0.06em;
   text-align: center;
   text-overflow: ellipsis;
@@ -1206,6 +1229,33 @@
   color: var(--muted);
   font-size: 10px;
   line-height: 1.8;
+}
+:where(.the-wedding-roll) .recap-video {
+  padding: 72px 0 96px;
+}
+:where(.the-wedding-roll) .recap-video-heading {
+  margin-bottom: 24px;
+  text-align: center;
+}
+:where(.the-wedding-roll) .recap-video-heading h2 {
+  margin: 0;
+  font: 500 clamp(26px, 4vw, 42px)/1.15 var(--serif);
+}
+:where(.the-wedding-roll) .recap-video-frame {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: #eee8dd;
+  box-shadow: 0 18px 40px rgba(40, 37, 31, 0.14);
+}
+:where(.the-wedding-roll) .recap-video-frame iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 0;
+  background: #171613;
 }
 :where(.the-wedding-roll) .guestbook {
   padding: 85px 0 125px;
@@ -1258,7 +1308,7 @@
   margin: 0 0 15px;
 }
 :where(.the-wedding-roll) .wish cite {
-  font: 8px/1.5 var(--mono);
+  font: 500 8px/1.5 var(--mono);
   letter-spacing: 0.1em;
   color: var(--muted);
   font-style: normal;
@@ -1334,7 +1384,7 @@
   justify-content: space-between;
   border-top: 1px solid var(--line);
   margin-top: 78px;
-  font: 8px var(--mono);
+  font: 500 8px var(--mono);
   letter-spacing: 0.1em;
   color: var(--muted);
   text-transform: uppercase;
@@ -1378,9 +1428,13 @@
   }
   :where(.the-wedding-roll) .moment-carousel {
     min-height: 480px;
+    padding-right: max(24px, calc((100% - 340px) / 2));
+    padding-left: max(24px, calc((100% - 340px) / 2));
+    scroll-padding-inline: max(24px, calc((100% - 340px) / 2));
   }
   :where(.the-wedding-roll) .moment-card-shell {
-    width: min(340px, 68%);
+    flex-basis: min(340px, calc(100vw - 96px));
+    width: min(340px, calc(100vw - 96px));
   }
   :where(.the-wedding-roll) .moment-photo {
     height: 310px;
@@ -1536,6 +1590,15 @@
   :where(.the-wedding-roll) .soundtrack-feature {
     padding-bottom: 52px;
   }
+  :where(.the-wedding-roll) .recap-video {
+    padding: 44px 0 58px;
+  }
+  :where(.the-wedding-roll) .recap-video-heading {
+    margin-bottom: 16px;
+  }
+  :where(.the-wedding-roll) .recap-video-frame {
+    padding: 6px;
+  }
   :where(.the-wedding-roll) .soundtrack-feature-layout {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
@@ -1593,7 +1656,7 @@
   left: 0;
   right: 0;
   color: #bd573580;
-  font: 7px var(--mono);
+  font: 500 7px var(--mono);
   letter-spacing: 0.13em;
 }
 :where(.the-wedding-roll) .stamp:before {
@@ -1703,6 +1766,7 @@
     padding: 10px;
   }
   :where(.the-wedding-roll) .chapter-lightbox {
+    height: calc(100dvh - 20px);
     max-height: calc(100dvh - 20px);
     gap: 10px;
     padding: 12px;
@@ -1712,7 +1776,9 @@
   }
   :where(.the-wedding-roll) .chapter-lightbox-image {
     max-width: calc(100% - 88px);
-    height: min(60dvh, 560px);
+    width: auto;
+    height: auto;
+    max-height: 100%;
   }
   :where(.the-wedding-roll) .chapter-lightbox-step {
     width: 38px;
@@ -1789,6 +1855,9 @@
     gap: 8px;
     padding: 12px 0;
   }
+  :where(.the-wedding-roll) .chapter-num {
+    padding-right: 6px;
+  }
   :where(.the-wedding-roll) .chapter p {
     font-size: 8px;
     line-height: 1.65;
@@ -1801,11 +1870,16 @@
   }
   :where(.the-wedding-roll) .moment-carousel {
     min-height: 365px;
+    gap: 14px;
+    padding: 12px 15% 20px;
+    scroll-padding-inline: 15%;
   }
   :where(.the-wedding-roll) .moment-card-shell {
-    width: min(250px, 76%);
+    flex-basis: min(240px, calc(100vw - 96px));
+    width: min(240px, calc(100vw - 96px));
   }
-  :where(.the-wedding-roll) .moment-card {
+  :where(.the-wedding-roll) .moment-card,
+  :where(.the-wedding-roll) .moment-card-copy {
     padding: 9px;
   }
   :where(.the-wedding-roll) .moment-photo {
@@ -1897,7 +1971,7 @@
     background: var(--rust);
     color: #fffaf1;
     box-shadow: 0 5px 20px #28251f35;
-    font: 10px var(--mono);
+    font: 500 10px var(--mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }

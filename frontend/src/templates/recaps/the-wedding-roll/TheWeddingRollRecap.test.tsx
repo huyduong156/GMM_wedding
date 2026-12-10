@@ -19,7 +19,10 @@ describe('The Wedding Roll template conversion', () => {
       'chapters',
       'moments',
       'photoDelivery',
-      ...theWeddingRollRecapTemplateConfig.authoring.optionalSections,
+      ...theWeddingRollRecapTemplateConfig.authoring.optionalSections.filter(
+        (sectionKey) =>
+          sectionKey !== 'video' || Boolean(theWeddingRollRecapFixture.optional.video.youtubeUrl),
+      ),
       'thankYou',
     ])
     expect(sectionKeys).toHaveLength(10)
@@ -80,6 +83,7 @@ describe('The Wedding Roll template conversion', () => {
           enabled: false,
         },
         soundtrack: { ...theWeddingRollRecapFixture.optional.soundtrack, enabled: false },
+        video: { ...theWeddingRollRecapFixture.optional.video, enabled: false },
         guestbook: { ...theWeddingRollRecapFixture.optional.guestbook, enabled: false },
         memoryCapsule: { ...theWeddingRollRecapFixture.optional.memoryCapsule, enabled: false },
       },

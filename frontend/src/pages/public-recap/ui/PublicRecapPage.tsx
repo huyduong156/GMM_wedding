@@ -10,6 +10,7 @@ import { redSpiderLilyRecapFixture } from '../../../templates/recaps/red-spider-
 import { WeddingApiError, weddingApi } from '../../../shared/api/weddings'
 import { StatusPage } from '../../status/ui/StatusPage'
 import { publicSurfaceMetadata, usePageMetadata } from '../../../shared/lib/page-metadata'
+import { PageLoading } from '../../../shared/ui/PageLoading'
 
 type SectionConfig = { enabled: string[]; order: string[] }
 type DraftPayload = {
@@ -242,9 +243,10 @@ export function PublicRecapPage({ slug }: { slug: string }) {
   if (error) return <StatusPage kind="server-error" />
   if (!content && !weddingRollContent)
     return (
-      <main style={{ padding: 32 }}>
-        <p>Loading recap...</p>
-      </main>
+      <PageLoading
+        label="Đang chuẩn bị recap cưới"
+        detail="Một chút nữa thôi, recap đang được mở ra."
+      />
     )
   if (templateKey === 'the-wedding-roll-recap' && weddingRollContent)
     return (
