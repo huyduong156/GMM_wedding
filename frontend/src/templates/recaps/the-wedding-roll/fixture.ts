@@ -110,21 +110,18 @@ export const theWeddingRollRecapFixture: TheWeddingRollRecapContent = {
     {
       id: 'family',
       title: 'Cùng gia đình',
-      momentLabel: 'FAMILY TIME',
       description: 'Một tấm ảnh đủ mặt những người thân trong ngày vui.',
       cover: momentPhotos[0],
     },
     {
       id: 'friends',
       title: 'Hội bạn thân',
-      momentLabel: 'TEAM BẠN THÂN',
       description: 'Lên hình cùng hội bạn, lưu lại nguyên team hôm đó.',
       cover: momentPhotos[1],
     },
     {
       id: 'wedding-party',
       title: 'Tiệc cưới lên đèn',
-      momentLabel: "LET'S PARTY",
       description: 'Nhạc lên là cả hội cùng nhập tiệc và vui hết mình.',
       cover: momentPhotos[2],
     },
@@ -191,6 +188,11 @@ export const theWeddingRollRecapFixture: TheWeddingRollRecapContent = {
         'Chỉ cần nghe lại giai điệu này, chúng mình như được trở về ngày vui có mọi người ở bên.',
       trackName: '',
       autoplay: true,
+    },
+    video: {
+      enabled: false,
+      title: 'Một đoạn phim trong ngày vui',
+      youtubeUrl: '',
     },
     behindTheScenes: {
       enabled: true,

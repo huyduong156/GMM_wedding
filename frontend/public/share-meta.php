@@ -312,10 +312,13 @@ if ($couple === '') {
 }
 $label = $surface === 'invitation' ? 'Thiệp cưới online' : ($surface === 'website' ? 'Website cưới' : 'Wedding Recap');
 $title = first_string($payload, [['ogTitle'], ['content', 'seo', 'title']]) ?? ($couple !== '' ? $couple . ' | ' . $label : $label . ' | Ourday');
-$defaultDescription = $couple === ''
-    ? 'Một không gian cưới được tạo bằng Ourday.'
-    : ($surface === 'recap'
-        ? 'Cùng nhìn lại những khoảnh khắc đáng nhớ trong ngày cưới của ' . $couple . '.'
+$defaultDescription = $surface === 'recap'
+    ? (first_string($content, [['hero', 'body'], ['hero', 'content'], ['hero', 'tagline']])
+        ?? ($couple !== ''
+            ? 'Cùng nhìn lại những khoảnh khắc đáng nhớ trong ngày cưới của ' . $couple . '.'
+            : 'Cùng nhìn lại những khoảnh khắc đáng nhớ trong ngày cưới.'))
+    : ($couple === ''
+        ? 'Một không gian cưới được tạo bằng Ourday.'
         : ($surface === 'website'
             ? 'Cùng khám phá câu chuyện và những thông tin về ngày cưới của ' . $couple . '.'
             : 'Trân trọng mời bạn đến chung vui trong ngày cưới của ' . $couple . '.'));
@@ -328,6 +331,7 @@ $imageSource = $surface === 'invitation' && $ownerAvatar !== null
         ['ogImageUrl'],
         ['heroMedia'],
         ['hero', 'heroMedia'],
+        ['hero', 'cover'],
         ['hero', 'media'],
         ['openingMediaFront'],
         ['coverBackgroundMedia'],

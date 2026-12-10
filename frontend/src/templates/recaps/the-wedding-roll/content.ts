@@ -21,7 +21,6 @@ export type TheWeddingRollChapter = {
 export type TheWeddingRollMoment = {
   id: string
   title: string
-  momentLabel: string
   description: string
   cover: TheWeddingRollMedia
   gallery?: TheWeddingRollMedia[]
@@ -112,6 +111,11 @@ export type TheWeddingRollRecapContent = {
       audioSrc?: string
       trackName?: string
       autoplay?: boolean
+    }
+    video: {
+      enabled: boolean
+      title: string
+      youtubeUrl: string
     }
     behindTheScenes: {
       enabled: boolean

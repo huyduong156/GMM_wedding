@@ -108,6 +108,7 @@ export function publicSurfaceMetadata(
       ['ogImageUrl'],
       ['heroMedia'],
       ['hero', 'heroMedia'],
+      ['hero', 'cover'],
       ['hero', 'media'],
       ['openingMediaFront'],
       ['coverBackgroundMedia'],
@@ -124,14 +125,15 @@ export function publicSurfaceMetadata(
   const title = explicitTitle ?? weddingName ?? (coupleName ? `${coupleName} | ${label}` : `${label} | Ourday`)
   const description =
     explicitDescription ??
-    (coupleName
-      ? surface === 'recap'
-        ? `Cùng nhìn lại những khoảnh khắc đáng nhớ trong ngày cưới của ${coupleName}.`
-        : surface === 'website'
+    (surface === 'recap'
+      ? firstNestedString(content, [['hero', 'body'], ['hero', 'content'], ['hero', 'tagline']]) ??
+        (coupleName
+          ? `Cùng nhìn lại những khoảnh khắc đáng nhớ trong ngày cưới của ${coupleName}.`
+          : 'Cùng nhìn lại những khoảnh khắc đáng nhớ trong ngày cưới.')
+      : coupleName
+        ? surface === 'website'
           ? `Cùng khám phá câu chuyện và những thông tin về ngày cưới của ${coupleName}.`
           : `Trân trọng mời bạn đến chung vui trong ngày cưới của ${coupleName}.`
-      : surface === 'recap'
-        ? 'Cùng nhìn lại những khoảnh khắc đáng nhớ trong ngày cưới.'
         : surface === 'website'
           ? 'Website cưới của chúng tôi.'
           : 'Thiệp mời cưới online.')

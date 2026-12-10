@@ -32,6 +32,7 @@ const requiredSections = [
 const optionalSections = [
   'peopleBehindTheDay',
   'soundtrack',
+  'video',
   'guestbook',
   'memoryCapsule',
 ] as const
@@ -46,6 +47,7 @@ const labels = {
   guestbook: 'Lời chúc đã chọn',
   peopleBehindTheDay: 'Behind the Scenes',
   soundtrack: 'Giai điệu của ngày ấy',
+  video: 'Video trong ngày vui',
   memoryCapsule: 'Gửi hai đứa mai sau',
 } as const
 
@@ -53,12 +55,13 @@ const layouts = {
   hero: ['editorial-film-cover', 'portrait-roll-cover'],
   ourStory: ['large-quote-photo-spread', 'compact-editorial-note'],
   chapters: ['editorial-chapter-list', 'compact-film-timeline'],
-  moments: ['three-dimensional-memory-carousel'],
+  moments: ['centered-infinite-memory-carousel'],
   photoDelivery: ['dark-album-portal', 'album-index-list'],
   thankYou: ['film-roll-closing', 'paper-back-cover'],
   guestbook: ['compact-wish-cards', 'film-note-cards'],
   peopleBehindTheDay: ['three-card-photo-carousel'],
   soundtrack: ['optional-index-card'],
+  video: ['responsive-youtube-player'],
   memoryCapsule: ['short-letter-insert', 'dated-note-frame'],
 } as const
 
@@ -72,6 +75,7 @@ const mediaRoles = {
   guestbook: ['wish-support-photo'],
   peopleBehindTheDay: ['people-memory-photo'],
   soundtrack: [],
+  video: [],
   memoryCapsule: ['capsule-support-photo'],
 } as const
 
@@ -281,6 +285,13 @@ const sectionFields = {
     },
   },
   guestbook: {
+    intro: {
+      type: 'text',
+      label: 'Lời giới thiệu lời chúc',
+      contentKey: 'optional.guestbook.intro',
+      default: defaultContent.optional.guestbook.intro,
+      maxLength: 500,
+    },
     notice: {
       type: 'info',
       label: 'Tất cả lời chúc được duyệt sẽ tự động hiển thị trong recap. Quản lý trạng thái lời chúc tại trang Lời chúc.',
@@ -349,6 +360,22 @@ const sectionFields = {
       default: true,
     },
   },
+  video: {
+    title: {
+      type: 'string',
+      label: 'Tiêu đề video',
+      contentKey: 'optional.video.title',
+      default: defaultContent.optional.video.title,
+      maxLength: 120,
+    },
+    youtubeUrl: {
+      type: 'url',
+      label: 'Đường dẫn video YouTube',
+      contentKey: 'optional.video.youtubeUrl',
+      maxLength: 2048,
+      emptyMessage: 'Dán đường dẫn HTTPS của video YouTube, ví dụ https://youtube.com/watch?v=… hoặc https://youtu.be/…',
+    },
+  },
   memoryCapsule: {
     message: {
       type: 'text',
@@ -370,9 +397,9 @@ export const theWeddingRollRecapTemplateConfig = {
   templateKey: 'the-wedding-roll-recap',
   displayName: 'The Wedding Roll',
   productType: 'WEDDING_RECAP',
-  templateVersion: '1.0.0',
-  templateConfigVersion: 1,
-  contentSchemaVersion: 1,
+  templateVersion: '1.1.0',
+  templateConfigVersion: 2,
+  contentSchemaVersion: 2,
   rendererApiVersion: 1,
   status: 'ready',
   type: 'recap',
@@ -404,6 +431,7 @@ export const theWeddingRollRecapTemplateConfig = {
     download: true,
     externalAlbumLinks: true,
     soundtrack: true,
+    video: true,
   },
   theme: {
     palettes: ['ivory-paper', 'rust-ink'],
@@ -428,11 +456,12 @@ export const theWeddingRollRecapTemplateConfig = {
       hero: 'editorial-film-cover',
       ourStory: 'large-quote-photo-spread',
       chapters: 'editorial-chapter-list',
-      moments: 'three-dimensional-memory-carousel',
+      moments: 'centered-infinite-memory-carousel',
       photoDelivery: 'dark-album-portal',
       guestbook: 'compact-curated-wishes',
       peopleBehindTheDay: 'three-card-photo-carousel',
       soundtrack: 'optional-index-card',
+      video: 'responsive-youtube-player',
       memoryCapsule: 'short-letter-frame',
       thankYou: 'paper-back-cover',
     },

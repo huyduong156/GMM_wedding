@@ -65,7 +65,7 @@ Nội dung chính: lời cảm ơn của cặp đôi, ảnh hoặc video kết t
 
 Section cần tạo cảm giác lắng lại như trang cuối của album. Layout có thể là full-screen closing image, album back cover, minimal typography finale hoặc layered cinematic scene.
 
-## 3. Sáu section optional
+## 3. Các section optional
 
 Mọi recap theme phải có layout hợp lệ cho các section sau, dù mặc định có thể tắt:
 
@@ -74,9 +74,16 @@ Mọi recap theme phải có layout hợp lệ cho các section sau, dù mặc �
 | `guestbook`          | Lời chúc đã duyệt được owner chọn                           | Không hiển thị tự động lời chúc chưa moderation                |
 | `peopleBehindTheDay` | Ảnh và lời tự bạch dành cho gia đình, hậu trường, bạn bè và ekip | Tối đa 10 nhóm; mỗi nhóm cần từ 1 đến 10 ảnh, trình bày bằng carousel |
 | `soundtrack`         | Audio nội bộ hoặc external music link                       | Owner có thể bật/tắt autoplay; template thử phát khi trang mở, tùy chính sách trình duyệt |
+| `video`              | Video YouTube do owner chọn                                 | Nhúng URL YouTube qua iframe responsive; dùng player controls chuẩn, không upload/lưu video |
 | `memoryCapsule`      | Lời nhắn cho tương lai hoặc “chapter tiếp theo”             | Nên ngắn, thường đặt gần phần kết                              |
 
-Optional section phải có trạng thái bật/tắt, empty state, mobile fallback và reduced-motion fallback. Không ép owner nhập dữ liệu chỉ để template giữ bố cục.
+Optional section phải có trạng thái bật/tắt, empty state, mobile fallback và reduced-motion fallback. Không ép owner nhập dữ liệu chỉ để template giữ bố cục. Section `thankYou` là section bắt buộc cuối cùng; renderer phải giữ ở cuối kể cả khi section order đã lưu bị cũ hoặc sai.
+
+### YouTube trong recap
+
+Template có thể khai báo một section video tùy chọn nhận URL YouTube qua field `url` và chuyển URL watch, youtu.be, embed, shorts hoặc live thành iframe `youtube-nocookie.com`. Chỉ cho phép HTTPS và video ID hợp lệ. Dùng player controls chuẩn của YouTube cùng `rel=0`, `playsinline=1` và `iv_load_policy=3`.
+
+YouTube không hỗ trợ chế độ chỉ hiện thanh tiến trình mà ẩn mọi điều khiển khác: `controls=0` ẩn cả thanh tiến trình, còn `controls=1` hiện bộ điều khiển của YouTube. Không phủ iframe để che thương hiệu hay controls. Xem [tham số IFrame Player](https://developers.google.com/youtube/player_parameters), [yêu cầu chức năng tối thiểu](https://developers.google.com/youtube/terms/required-minimum-functionality) và [chính sách dành cho nhà phát triển](https://developers.google.com/youtube/terms/developer-policies).
 
 ## 4. Layout và theme authoring
 
